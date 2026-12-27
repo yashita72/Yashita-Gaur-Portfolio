@@ -1171,7 +1171,7 @@ export default function Portfolio() {
                       <img
                         src="/me.jpg"
                         alt="Yashita Gaur"
-                        className="h-full w-full object-cover object-top grayscale transition-all duration-500 ease-in-out group-hover:scale-105 group-hover:grayscale-0"
+                        className="h-full w-full object-cover object-top grayscale-0 transition-all duration-500 ease-in-out md:grayscale md:group-hover:scale-105 md:group-hover:grayscale-0"
                         onError={() => setPortraitError(true)}
                       />
                     ) : (
