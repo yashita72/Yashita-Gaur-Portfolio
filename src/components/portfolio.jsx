@@ -1037,7 +1037,7 @@ export default function Portfolio() {
         >
           <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-6 md:grid-cols-12 md:gap-8 lg:gap-10">
             <motion.div
-              className="relative z-10 flex flex-col items-start text-left md:col-span-7"
+              className="relative z-10 order-2 flex flex-col items-start text-left md:order-1 md:col-span-7"
               initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
@@ -1158,7 +1158,7 @@ export default function Portfolio() {
             </motion.div>
 
             <motion.div
-              className="relative z-10 flex w-full items-center justify-center md:col-span-5 md:justify-end"
+              className="relative z-10 order-1 flex w-full items-center justify-center md:order-2 md:col-span-5 md:justify-end"
               initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
