@@ -10,6 +10,7 @@ import {
   Coffee,
   Copy,
   Database,
+  Download,
   ExternalLink,
   Mail,
   Menu,
@@ -90,9 +91,9 @@ const projects = [
     number: "01",
     status: "AGENTIC AI",
     description:
-      "Autonomous job-application and resume-tailoring agent with AST + BM25 context retrieval, LangGraph orchestration, and automated GitHub PR/artifact workflows.",
+      "Full-stack job-search platform featuring a profile vault, AI resume/cover-letter tailoring with ATS keyword matching, Gmail outreach queue, pipeline analytics, and a Chrome extension form auto-filler.",
     screenshot: "/Screenshots/applyos.png",
-    stack: ["Python", "FastAPI", "LangGraph", "RAG", "Gemini"],
+    stack: ["Python", "FastAPI", "Next.js", "PostgreSQL", "Gemini API"],
     githubUrl: "https://github.com/yashita72/ApplyOS",
     demoUrl: "https://apply-os-black.vercel.app/",
   },
@@ -156,6 +157,18 @@ const projects = [
     githubUrl: "https://github.com/yashita72/Neetcode-150-Java-Solutions",
     demoUrl: "https://leetcode.com/u/yashita-gaur/",
     demoLabel: "LeetCode Profile",
+  },
+  {
+    name: "Dev-Sentinels",
+    category: "Agentic AI",
+    number: "07",
+    status: "OPEN SOURCE",
+    description:
+      "Open-source event-driven reviewer for GitHub PRs and local diffs using a multi-step LangGraph workflow of bug, security, and refactoring agents with repo-aware RAG context (BM25 + AST). Achieved 1.0 retrieval recall and ~130 ms average retrieval latency on synthetic eval.",
+    screenshot: "/Screenshots/applyos.png",
+    stack: ["Python", "FastAPI", "LangGraph", "Gemini API", "GitHub Actions", "BM25 + AST RAG"],
+    githubUrl: "https://github.com/yashita72/Dev-Sentinels",
+    demoUrl: "https://dev-sentinels.onrender.com/docs",
   },
 ];
 
@@ -295,7 +308,6 @@ function ProjectBackdropGraphic({ projectNumber }) {
         </svg>
       );
     case "06":
-    default:
       return (
         <svg viewBox="0 0 320 160" className="h-full w-full" aria-hidden="true">
           <g stroke="#ef4444" strokeOpacity="0.8" strokeWidth="1.5">
@@ -321,11 +333,37 @@ function ProjectBackdropGraphic({ projectNumber }) {
           </g>
         </svg>
       );
+    case "07":
+    default:
+      return (
+        <svg viewBox="0 0 320 160" className="h-full w-full" aria-hidden="true">
+          <path
+            d="M238 26 L276 42 V78 C276 105 256 124 238 134 C220 124 200 105 200 78 V42 Z"
+            fill="rgba(239,68,68,0.14)"
+            stroke="#ef4444"
+            strokeWidth="1.6"
+          />
+          <path
+            d="M224 78 L234 88 L254 66"
+            fill="none"
+            stroke="#f4f4f5"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <g fill="#e4e4e7" opacity="0.65" fontFamily="monospace" fontSize="9.5">
+            <text x="24" y="48" fill="#fca5a5">+ PR Diff Audit</text>
+            <text x="24" y="68">  AST + BM25 RAG</text>
+            <text x="24" y="88">  LangGraph Agents</text>
+            <text x="24" y="108" fill="#ef4444">  recall: 1.00</text>
+          </g>
+        </svg>
+      );
   }
 }
 
 function CompactProjectCard({ project, interactive = false, onSelect, className = "" }) {
-  const baseClass = `group relative flex min-h-[152px] w-[300px] shrink-0 flex-col justify-between overflow-hidden rounded-2xl p-5 text-left backdrop-blur-md sm:w-[320px] ${
+  const baseClass = `group relative flex min-h-[148px] w-[265px] shrink-0 flex-col justify-between overflow-hidden rounded-2xl p-4 sm:min-h-[152px] sm:w-[320px] sm:p-5 text-left backdrop-blur-md ${
     interactive
       ? "cursor-pointer border border-zinc-800 bg-zinc-950/80 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.03] hover:border-red-500/60 hover:shadow-[0_0_28px_rgba(239,68,68,0.3)]"
       : "glass-card border-red-500/20"
@@ -402,7 +440,7 @@ function ProjectModal({ project, onClose }) {
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.97 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
             onClick={(e) => e.stopPropagation()}
-            className="glass-card relative w-full max-w-lg rounded-2xl border border-red-500/45 bg-[#120709]/95 p-6 shadow-[0_0_45px_rgba(239,68,68,0.28)] sm:p-7"
+            className="glass-card relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-red-500/45 bg-[#120709]/95 p-4 shadow-[0_0_45px_rgba(239,68,68,0.28)] sm:p-7"
           >
             <button
               type="button"
@@ -915,12 +953,12 @@ export default function Portfolio() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#0a0506] text-zinc-100">
+    <div className="relative min-h-screen overflow-x-hidden bg-[#0a0506] text-zinc-100">
       <NeuralBackground />
 
       {/* Top Navigation */}
       <header className="sticky top-0 z-40 border-b border-red-500/15 bg-[#0a0506]/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 md:px-10">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 md:px-10">
           <a
             href="#top"
             className="font-heading text-sm font-bold tracking-[0.22em] text-white transition-colors hover:text-red-400"
@@ -928,7 +966,7 @@ export default function Portfolio() {
             YASHITA <span className="text-red-500">GAUR</span>
           </a>
 
-          <nav className="hidden items-center gap-8 md:flex" aria-label="Primary navigation">
+          <nav className="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
             {navLinks.map((link) => (
               <a
                 key={link.href}
@@ -938,6 +976,15 @@ export default function Portfolio() {
                 {link.label}
               </a>
             ))}
+            <a
+              href="/yashitagaurresume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-red-500/60 bg-red-500/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-white transition-all hover:border-red-400 hover:bg-red-500/20"
+            >
+              <Download className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
+              Resume
+            </a>
           </nav>
 
           <button
@@ -953,10 +1000,10 @@ export default function Portfolio() {
 
         {menuOpen ? (
           <nav
-            className="border-t border-red-500/15 bg-[#0a0506]/95 px-6 py-4 backdrop-blur-lg md:hidden"
+            className="border-t border-red-500/15 bg-[#0a0506]/95 px-4 py-4 backdrop-blur-lg sm:px-6 md:hidden"
             aria-label="Mobile navigation"
           >
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-2">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
@@ -967,6 +1014,16 @@ export default function Portfolio() {
                   {link.label}
                 </a>
               ))}
+              <a
+                href="/yashitagaurresume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMenuOpen(false)}
+                className="mt-1 inline-flex items-center justify-center gap-2 rounded-lg border border-red-500/60 bg-red-500/10 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-500/20"
+              >
+                <Download className="h-4 w-4 text-red-400" aria-hidden="true" />
+                Resume
+              </a>
             </div>
           </nav>
         ) : null}
@@ -976,9 +1033,9 @@ export default function Portfolio() {
         {/* 1. Hero + Merged About Section */}
         <section
           id="hero"
-          className="relative min-h-0 overflow-hidden pt-10 pb-8 md:pt-14 md:pb-12"
+          className="relative min-h-0 overflow-hidden pt-8 pb-8 sm:pt-10 md:pt-14 md:pb-12"
         >
-          <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-6 md:grid-cols-12 md:gap-8 lg:gap-10">
+          <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-6 md:grid-cols-12 md:gap-8 lg:gap-10">
             <motion.div
               className="relative z-10 flex flex-col items-start text-left md:col-span-7"
               initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
@@ -990,7 +1047,7 @@ export default function Portfolio() {
                 WELCOME TO MY PORTFOLIO
               </span>
 
-              <h1 className="mt-5 font-heading text-4xl font-bold uppercase tracking-[0.16em] text-white sm:text-5xl sm:tracking-[0.2em] xl:text-6xl">
+              <h1 className="mt-5 font-heading text-4xl font-bold uppercase tracking-[0.14em] text-white sm:text-5xl sm:tracking-[0.2em] md:text-6xl lg:text-7xl">
                 YASHITA{" "}
                 <span className="text-red-500 drop-shadow-[0_0_24px_rgba(239,68,68,0.45)]">
                   GAUR
@@ -1031,21 +1088,29 @@ export default function Portfolio() {
                 })}
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3.5">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
                   href="#projects"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#ef4444] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_26px_rgba(239,68,68,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-red-400 hover:shadow-[0_0_34px_rgba(239,68,68,0.65)]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#ef4444] px-5 py-3 text-sm font-semibold text-white shadow-[0_0_26px_rgba(239,68,68,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-red-400 hover:shadow-[0_0_34px_rgba(239,68,68,0.65)] sm:px-6"
                 >
                   Explore Projects <ArrowRight size={16} aria-hidden="true" />
                 </a>
                 <ShinchanHoverBubble message="Say hi! 🚀">
                   <a
                     href="#connect"
-                    className="inline-flex items-center gap-2 rounded-xl border border-red-500/45 bg-[#16080a]/75 px-6 py-3 text-sm font-semibold text-zinc-100 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-red-400 hover:bg-red-500/15 hover:text-red-300"
+                    className="inline-flex items-center gap-2 rounded-xl border border-red-500/45 bg-[#16080a]/75 px-5 py-3 text-sm font-semibold text-zinc-100 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-red-400 hover:bg-red-500/15 hover:text-red-300 sm:px-6"
                   >
                     Let&apos;s Connect
                   </a>
                 </ShinchanHoverBubble>
+                <a
+                  href="/yashitagaurresume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-red-500/40 bg-red-500/10 px-5 py-3 text-sm font-semibold text-red-400 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-red-500 hover:bg-red-500/20 hover:text-red-300 sm:px-6"
+                >
+                  Resume <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-5 text-zinc-400">
@@ -1098,7 +1163,7 @@ export default function Portfolio() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="w-full max-w-[350px]">
+              <div className="mx-auto w-full max-w-[260px] sm:max-w-[320px] md:mx-0 md:max-w-[350px]">
                 {/* Profile Image Card with HUD Corner Brackets */}
                 <div className="glass-card group rounded-2xl border border-red-500/30 p-3 shadow-[0_0_40px_rgba(239,68,68,0.14)]">
                   <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#0a0506]">
@@ -1143,7 +1208,7 @@ export default function Portfolio() {
         <ProjectStream />
 
         {/* 3. Experience Timeline Section */}
-        <section id="experience" className="mx-auto max-w-5xl px-6 py-12 md:px-10 md:py-16">
+        <section id="experience" className="mx-auto max-w-5xl px-4 py-12 sm:px-6 md:px-10 md:py-16">
           <SectionHeader
             eyebrow="Experience"
             title="Career & Research Timeline"
@@ -1228,7 +1293,7 @@ export default function Portfolio() {
         </section>
 
         {/* 4. Tech Stack Section */}
-        <section id="tech-stack" className="mx-auto max-w-6xl px-6 py-12 md:px-10 md:py-16">
+        <section id="tech-stack" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:px-10 md:py-16">
           <SectionHeader
             eyebrow="Tech Stack"
             title="Core Engineering Arsenal"
@@ -1254,7 +1319,7 @@ export default function Portfolio() {
                     <h3 className="font-heading text-xl font-bold text-white">{category.title}</h3>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {category.skills.map((skill) => {
                       const SkillIcon = skill.icon;
                       return (
@@ -1284,7 +1349,7 @@ export default function Portfolio() {
         </section>
 
         {/* 5. Let's Connect Section */}
-        <section id="connect" className="mx-auto max-w-6xl px-6 py-12 md:px-10 md:py-16">
+        <section id="connect" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:px-10 md:py-16">
           <SectionHeader
             eyebrow="Let's Connect"
             title="Build Something Extraordinary"
